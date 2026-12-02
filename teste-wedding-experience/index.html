@@ -63,7 +63,7 @@
     <label>Desconto banda completa (R$)<input id="discount-full" type="number" min="0" max="4800" step="0.01" inputmode="decimal"></label>
     <label>Som da banda reduzida<select id="sound-reduced"><option value="">À parte</option><option value="basic">Sonorização básica</option></select></label>
     <label>Som da banda completa<select id="sound-full"><option value="">À parte · exibir estimativa</option><option value="basic">Sonorização básica</option><option value="quoted">Total cotado para o evento</option></select></label>
-    <label>Venda da sonorização básica (R$)<input id="sound-price" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" disabled></label>
+    <label>Venda da sonorização básica (R$)<input id="sound-price" placeholder="Informe para calcular o total" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" disabled></label>
     <label>Banda completa + som (R$)<input id="som-cotado" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" disabled></label>
   </div>
 </details></header><div class="hint">Apresentação editorial • 9 páginas • Formato A4</div><main id="pages"></main><script>
@@ -132,6 +132,7 @@ function updateQuote() {
   quotedTotal.disabled = fullMode !== 'quoted';
   quotedTotal.required = !quotedTotal.disabled;
 
+  const basicSoundLabel = 'Sonorização básica para até 120 pessoas';
   for (const format of formats) {
     const offer = field('offer-' + format.id);
     const discount = readCents(field('discount-' + format.id));
@@ -148,14 +149,15 @@ function updateQuote() {
     const soundPrice = basic ? readCents(basicPrice) : 0;
     soundNote.textContent = format.id === 'acoustic'
       ? 'Sonorização inclusa para até 80 pessoas'
-      : soundPrice > 0 ? 'Sonorização básica · ' + money(soundPrice) : 'Sonorização à parte';
+      : basic ? basicSoundLabel : 'Sonorização à parte';
+    if (soundPrice > 0) soundNote.textContent += ' · ' + money(soundPrice);
     total.hidden = soundPrice === 0;
     total.querySelector('b').textContent = soundPrice > 0 ? money(price + soundPrice) : '';
   }
 
   const soundQuote = field('sound-quote');
   const total = fullMode === 'quoted' ? readCents(quotedTotal) : 0;
-  soundQuote.hidden = fullMode === 'basic' && readCents(basicPrice) > 0;
+  soundQuote.hidden = fullMode === 'basic';
   soundQuote.textContent = total > 0
     ? 'Banda completa + sonorização: ' + money(total) + ' (total cotado para este evento).'
     : 'Banda completa + sonorização: R$ 6.500 a R$ 8.000 (estimativa conforme local e estrutura).';
@@ -163,6 +165,7 @@ function updateQuote() {
 
 ['cliente', 'noivo', 'local', 'data'].forEach(id => field(id).addEventListener('input', updateName));
 field('quote-fields').addEventListener('input', updateQuote);
+field('quote-fields').addEventListener('change', updateQuote);
 field('print-proposal').addEventListener('click', () => {
   const invalid = field('quote-fields').querySelector('input:invalid');
   if (invalid) {
