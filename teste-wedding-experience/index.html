@@ -61,6 +61,36 @@
 @media print{
   .page.cover #capa-personalizada{font-size:58px}
 }
+
+.page.gallery h1, .page.formats h1{
+  font-size:clamp(28px,6.4vw,59px);
+  line-height:1.03;
+  margin:8px 0 14px;
+}
+.page.gallery .photo-pair img{height:clamp(105px,30vw,245px)}
+.page.formats .ornament{margin:10px 0}
+.page.formats .footer{margin-top:18px}
+.page.formats .offer{padding:clamp(6px,1.25vw,11px) 0;line-height:1.28}
+.page.formats .offer strong{font-size:clamp(18px,3.6vw,32px)}
+.page.formats .offer-price{font-size:clamp(16px,2.65vw,23px)}
+@media screen{
+  .toolbar:has(.quote-options[open]){position:relative}
+  .page.formats{
+    display:flex;
+    flex-direction:column;
+    aspect-ratio:auto;
+    min-height:min(132.94vw,990px);
+    padding:min(9vw,70px) min(9.4vw,70px);
+  }
+  .page.formats .body{position:relative;inset:auto;margin-top:auto}
+}
+@media print{
+  .page.gallery h1,.page.formats h1{font-size:54px}
+  .page.gallery .photo-pair img{height:245px}
+  .page.formats .offer{padding:10px 0}
+  .page.formats .offer strong{font-size:30px}
+  .page.formats .offer-price{font-size:22px}
+}
 </style></head><body><header class="toolbar"><label for="cliente">Noiva</label><input id="cliente" placeholder="Nome da noiva"><label for="noivo">Noivo</label><input id="noivo" placeholder="Nome do noivo"><label for="local">Local</label><input id="local" placeholder="Local do evento"><label for="data">Data</label><input id="data" type="date"><button type="button" id="print-proposal">Imprimir / Salvar PDF</button>
 <details class="quote-options">
   <summary>Descontos e sonorização</summary>
