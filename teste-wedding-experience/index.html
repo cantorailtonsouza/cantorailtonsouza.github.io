@@ -33,8 +33,41 @@
   .page .event-detail .couple-names{font-size:28px}
   .artist-logo{height:80px}
 }
-</style></head><body><header class="toolbar"><label for="cliente">Noiva</label><input id="cliente" placeholder="Nome da noiva"><label for="noivo">Noivo</label><input id="noivo" placeholder="Nome do noivo"><label for="local">Local</label><input id="local" placeholder="Local do evento"><label for="data">Data</label><input id="data" type="date"><label for="som-cotado">Banda + som (R$)</label><input id="som-cotado" type="number" min="0" step="0.01" placeholder="Estimativa automática"><button type="button" onclick="window.print()">Imprimir / Salvar PDF</button></header><div class="hint">Apresentação editorial • 9 páginas • Formato A4</div><main id="pages"></main><script>
-const pages=[["WEDDING EXPERIENCE","A música do seu grande dia","Uma experiência musical preparada especialmente para","CAPA"],["A EXPERIÊNCIA","Para momentos que merecem ser eternos","O som certo transforma uma celebração em memória. Uma proposta pensada para emocionar, acolher e surpreender.","EDITORIAL"],["O ARTISTA","Ailton Souza","Uma interpretação próxima, um repertório envolvente e a presença de quem entende que cada casamento tem sua própria história.","EDITORIAL"],["A CELEBRAÇÃO","Do primeiro encontro à última dança","A música acompanha o ritmo da festa: recepção elegante, momentos emocionantes e uma pista cheia de energia.","EDITORIAL"],["NOSSO DIFERENCIAL","Mais que um show. Uma atmosfera.","Repertório alinhado ao perfil dos noivos, sensibilidade em cada momento e uma apresentação feita para conectar pessoas.","EDITORIAL"],["MOMENTOS REAIS","Memórias que ganham trilha sonora","Um pouco da emoção que acontece quando música e celebração se encontram.","GALERIA"],["FORMATOS","A experiência certa para o seu casamento","Acústico — voz e violão · R$ 1.500 (sonorização inclusa para até 80 pessoas)|Banda reduzida · R$ 3.800 (sonorização à parte)|Banda completa · R$ 4.800 (sonorização à parte)","FORMATOS"],["PRÓXIMO CAPÍTULO","A sua história merece uma trilha inesquecível","Vamos conversar sobre a data, o estilo da celebração e os detalhes que tornam esse dia único.","FINAL"]];const photos=["https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-01.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/shows/shows-ailton-souza-01.webp","https://ailtonsouza.com.br/images/galeria/voz-violao/voz-violao-ailton-souza-05.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-02.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/banda/banda-ailton-souza-02.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-03.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/banda/banda-ailton-souza-01.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-04.webp"];const base=document.getElementById('pages');function addTestimonials(number, total) {
+
+.toolbar .quote-options{flex-basis:100%;max-width:900px}
+.quote-options summary{width:fit-content;margin:auto;color:var(--wine);font-size:13px;font-weight:600;cursor:pointer}
+.quote-fields{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.quote-fields label{display:grid;gap:4px;letter-spacing:normal;text-transform:none}
+.quote-fields input,.quote-fields select{width:175px;min-width:0;max-width:100%;padding:7px;border:1px solid #d6c9bb;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.offer .original-price{color:#f3ddbc;font-size:.9em}
+.offer .special-label{display:block;color:#efd3a1;font-size:.8em}
+.offer .sound-total,.offer .sound-note{display:block;font-size:.85em}
+.offer .sound-total b{color:#fff0d5}
+.page.formats .offer{padding:clamp(7px,1.5vw,14px) 0}
+.page.formats .offer [hidden],.page.formats #sound-quote[hidden]{display:none}
+@media(max-width:540px){
+  .page.formats h1{font-size:clamp(23px,6.5vw,35px)}
+  .page.formats .ornament{margin:9px 0}
+  .page.formats .footer{margin-top:12px;padding-top:8px}
+  .page.formats .event-detail{margin-top:6px!important}
+  .page.formats .offer strong{font-size:clamp(17px,4.7vw,24px)}
+  .page.formats .offer{font-size:clamp(11px,3.1vw,14px)}
+}
+@media print{.page.formats .offer{padding:12px 0}.offer .offer-price{font-size:22px}}
+</style></head><body><header class="toolbar"><label for="cliente">Noiva</label><input id="cliente" placeholder="Nome da noiva"><label for="noivo">Noivo</label><input id="noivo" placeholder="Nome do noivo"><label for="local">Local</label><input id="local" placeholder="Local do evento"><label for="data">Data</label><input id="data" type="date"><button type="button" id="print-proposal">Imprimir / Salvar PDF</button>
+<details class="quote-options">
+  <summary>Descontos e sonorização</summary>
+  <div class="quote-fields" id="quote-fields">
+    <label>Desconto acústico (R$)<input id="discount-acoustic" type="number" min="0" max="1500" step="0.01" inputmode="decimal"></label>
+    <label>Desconto banda reduzida (R$)<input id="discount-reduced" type="number" min="0" max="3800" step="0.01" inputmode="decimal"></label>
+    <label>Desconto banda completa (R$)<input id="discount-full" type="number" min="0" max="4800" step="0.01" inputmode="decimal"></label>
+    <label>Som da banda reduzida<select id="sound-reduced"><option value="">À parte</option><option value="basic">Sonorização básica</option></select></label>
+    <label>Som da banda completa<select id="sound-full"><option value="">À parte · exibir estimativa</option><option value="basic">Sonorização básica</option><option value="quoted">Total cotado para o evento</option></select></label>
+    <label>Venda da sonorização básica (R$)<input id="sound-price" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" disabled></label>
+    <label>Banda completa + som (R$)<input id="som-cotado" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" disabled></label>
+  </div>
+</details></header><div class="hint">Apresentação editorial • 9 páginas • Formato A4</div><main id="pages"></main><script>
+const pages=[["WEDDING EXPERIENCE","A música do seu grande dia","Uma experiência musical preparada especialmente para","CAPA"],["A EXPERIÊNCIA","Para momentos que merecem ser eternos","O som certo transforma uma celebração em memória. Uma proposta pensada para emocionar, acolher e surpreender.","EDITORIAL"],["O ARTISTA","Ailton Souza","Uma interpretação próxima, um repertório envolvente e a presença de quem entende que cada casamento tem sua própria história.","EDITORIAL"],["A CELEBRAÇÃO","Do primeiro encontro à última dança","A música acompanha o ritmo da festa: recepção elegante, momentos emocionantes e uma pista cheia de energia.","EDITORIAL"],["NOSSO DIFERENCIAL","Mais que um show. Uma atmosfera.","Repertório alinhado ao perfil dos noivos, sensibilidade em cada momento e uma apresentação feita para conectar pessoas.","EDITORIAL"],["MOMENTOS REAIS","Memórias que ganham trilha sonora","Um pouco da emoção que acontece quando música e celebração se encontram.","GALERIA"],["FORMATOS","A experiência certa para o seu casamento","","FORMATOS"],["PRÓXIMO CAPÍTULO","A sua história merece uma trilha inesquecível","Vamos conversar sobre a data, o estilo da celebração e os detalhes que tornam esse dia único.","FINAL"]];const photos=["https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-01.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/shows/shows-ailton-souza-01.webp","https://ailtonsouza.com.br/images/galeria/voz-violao/voz-violao-ailton-souza-05.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-02.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/banda/banda-ailton-souza-02.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-03.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/banda/banda-ailton-souza-01.webp","https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-04.webp"];const base=document.getElementById('pages');function addTestimonials(number, total) {
   const section = document.createElement('section');
   section.className = 'page testimonials';
   section.innerHTML = `
@@ -62,5 +95,83 @@ const pages=[["WEDDING EXPERIENCE","A música do seu grande dia","Uma experiênc
     </div>`;
   base.appendChild(section);
 }
-function render(){base.innerHTML='';const total=String(pages.length+1).padStart(2,'0');pages.forEach((d,i)=>{const isFinal=d[3]==='FINAL';if(isFinal)addTestimonials(String(i+1).padStart(2,'0'),total);const section=document.createElement('section');section.className='page '+(i===0?'cover ':i===5?'gallery ':i===6?'formats ':i===7?'final ':i===2?'light artist ':([1,4].includes(i)?'light ':'') );const image='<img class="photo-bg" src="'+photos[i]+'" alt="Fotografia de Ailton Souza" loading="eager">';const portrait=section.classList.contains('light')?'<img class="portrait" src="'+photos[i]+'" alt="Ailton Souza em apresentação" loading="eager">':'';let content='';if(i===0)content='<p>Uma experiência musical preparada especialmente para<span class="couple-names" id="capa-personalizada"></span><span id="capa-generica"> o seu grande dia.</span></p><p class="event-detail" data-event-info></p>';else if(i===6)content='<div class="offers">'+d[2].split('|').map(x=>{const a=x.split(' · ');return '<div class="offer"><strong>'+a[0]+'</strong><span>'+(a[1]||'')+'</span></div>'}).join('')+'</div>';else content='<p>'+d[2]+'</p>';if(i===5)content+='<div class="photo-pair"><img src="https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-01.webp" alt="Casamento com Ailton Souza"><img src="https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-04.webp" alt="Apresentação em casamento"></div>';if(i===6||i===7)content+='<p class="event-detail" data-event-info></p>';if(i===6)content+='<p class="event-detail" id="sound-quote">Banda completa + sonorização: R$ 6.500 a R$ 8.000 (estimativa conforme local e estrutura).</p>';if(i===7)content+='<div class="social-links"><a class="cta youtube-cta" href="https://www.youtube.com/@AiltonSouza" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="" class="youtube-logo"> Conheça meu canal no YouTube</a><a class="social-link" href="https://www.instagram.com/cantorailtonsouza/" target="_blank" rel="noopener">Instagram @cantorailtonsouza</a><a class="social-link" href="https://ailtonsouza.com.br/" target="_blank" rel="noopener">ailtonsouza.com.br</a><a class="social-link" href="https://wa.me/5561995840847" target="_blank" rel="noopener">Solicitar disponibilidade no WhatsApp</a></div>';section.innerHTML=image+'<div class="shade"></div>'+portrait+'<div class="inner-frame"></div><div class="body"><span class="eyebrow">'+d[0]+'</span><div class="ornament"></div><h1>'+(i===2?'<img class="artist-logo" src="/images/logo-completa.png" alt="Ailton Souza" loading="eager">':d[1])+'</h1>'+content+'<footer class="footer"><span>AILTON SOUZA · WEDDING EXPERIENCE</span><span>'+String(i+(isFinal?2:1)).padStart(2,'0')+' / '+total+'</span></footer></div>';base.appendChild(section)});updateName()}function updateName(){const bride=document.getElementById('cliente').value.trim(),groom=document.getElementById('noivo').value.trim(),venue=document.getElementById('local').value.trim(),date=document.getElementById('data').value;const names=[bride,groom].filter(Boolean).join(' e ');document.getElementById('capa-personalizada').textContent=names;document.getElementById('capa-generica').hidden=Boolean(names);let dateLabel='';if(date){const a=date.split('-');dateLabel=a[2]+'/'+a[1]+'/'+a[0]}const details=[venue?('Local: '+venue):'',dateLabel?('Data: '+dateLabel):''].filter(Boolean).join(' · ');document.querySelectorAll('[data-event-info]').forEach(el=>{el.textContent=details;if(names&&!el.closest('.cover')){const highlight=document.createElement('strong');highlight.className='couple-names';highlight.textContent=names;el.prepend(highlight);}});const raw=document.getElementById('som-cotado').value;const value=Number(raw);document.getElementById('sound-quote').textContent=raw.trim()!==''&&Number.isFinite(value)&&value>0?'Banda completa + sonorização: '+new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value)+' (valor cotado para este evento).':'Banda completa + sonorização: R$ 6.500 a R$ 8.000 (estimativa conforme local e estrutura).';}['cliente','noivo','local','data','som-cotado'].forEach(id=>document.getElementById(id).addEventListener('input',updateName));render();
+function render(){base.innerHTML='';const total=String(pages.length+1).padStart(2,'0');pages.forEach((d,i)=>{const isFinal=d[3]==='FINAL';if(isFinal)addTestimonials(String(i+1).padStart(2,'0'),total);const section=document.createElement('section');section.className='page '+(i===0?'cover ':i===5?'gallery ':i===6?'formats ':i===7?'final ':i===2?'light artist ':([1,4].includes(i)?'light ':'') );const image='<img class="photo-bg" src="'+photos[i]+'" alt="Fotografia de Ailton Souza" loading="eager">';const portrait=section.classList.contains('light')?'<img class="portrait" src="'+photos[i]+'" alt="Ailton Souza em apresentação" loading="eager">':'';let content='';if(i===0)content='<p>Uma experiência musical preparada especialmente para<span class="couple-names" id="capa-personalizada"></span><span id="capa-generica"> o seu grande dia.</span></p><p class="event-detail" data-event-info></p>';else if(i===6)content=renderOffers();else content='<p>'+d[2]+'</p>';if(i===5)content+='<div class="photo-pair"><img src="https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-01.webp" alt="Casamento com Ailton Souza"><img src="https://raw.githubusercontent.com/cantorailtonsouza/cantorailtonsouza.github.io/main/images/galeria/casamentos/casamento-ailton-souza-04.webp" alt="Apresentação em casamento"></div>';if(i===6||i===7)content+='<p class="event-detail" data-event-info></p>';if(i===6)content+='<p class="event-detail" id="sound-quote">Banda completa + sonorização: R$ 6.500 a R$ 8.000 (estimativa conforme local e estrutura).</p>';if(i===7)content+='<div class="social-links"><a class="cta youtube-cta" href="https://www.youtube.com/@AiltonSouza" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="" class="youtube-logo"> Conheça meu canal no YouTube</a><a class="social-link" href="https://www.instagram.com/cantorailtonsouza/" target="_blank" rel="noopener">Instagram @cantorailtonsouza</a><a class="social-link" href="https://ailtonsouza.com.br/" target="_blank" rel="noopener">ailtonsouza.com.br</a><a class="social-link" href="https://wa.me/5561995840847" target="_blank" rel="noopener">Solicitar disponibilidade no WhatsApp</a></div>';section.innerHTML=image+'<div class="shade"></div>'+portrait+'<div class="inner-frame"></div><div class="body"><span class="eyebrow">'+d[0]+'</span><div class="ornament"></div><h1>'+(i===2?'<img class="artist-logo" src="/images/logo-completa.png" alt="Ailton Souza" loading="eager">':d[1])+'</h1>'+content+'<footer class="footer"><span>AILTON SOUZA · WEDDING EXPERIENCE</span><span>'+String(i+(isFinal?2:1)).padStart(2,'0')+' / '+total+'</span></footer></div>';base.appendChild(section)});updateName()}function updateName(){const bride=document.getElementById('cliente').value.trim(),groom=document.getElementById('noivo').value.trim(),venue=document.getElementById('local').value.trim(),date=document.getElementById('data').value;const names=[bride,groom].filter(Boolean).join(' e ');document.getElementById('capa-personalizada').textContent=names;document.getElementById('capa-generica').hidden=Boolean(names);let dateLabel='';if(date){const a=date.split('-');dateLabel=a[2]+'/'+a[1]+'/'+a[0]}const details=[venue?('Local: '+venue):'',dateLabel?('Data: '+dateLabel):''].filter(Boolean).join(' · ');document.querySelectorAll('[data-event-info]').forEach(el=>{el.textContent=details;if(names&&!el.closest('.cover')){const highlight=document.createElement('strong');highlight.className='couple-names';highlight.textContent=names;el.prepend(highlight);}});
+}
+
+const formats = [
+  { id: 'acoustic', name: 'Acústico — voz e violão', price: 150000 },
+  { id: 'reduced', name: 'Banda reduzida', price: 380000 },
+  { id: 'full', name: 'Banda completa', price: 480000 },
+];
+const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const money = cents => currency.format(cents / 100).replace(/,00$/, '');
+const field = id => document.getElementById(id);
+
+function renderOffers() {
+  return '<div class="offers">' + formats.map(format => `
+    <div class="offer" id="offer-${format.id}">
+      <strong>${format.name}</strong>
+      <del class="original-price" hidden></del>
+      <span class="special-label" hidden>Condição especial para seu casamento</span>
+      <span class="offer-price">${money(format.price)}</span>
+      <small class="sound-note"></small>
+      <small class="sound-total" hidden>Investimento total com sonorização <b></b></small>
+    </div>`).join('') + '</div>';
+}
+
+function readCents(input) {
+  return input.validity.valid && input.value !== '' ? Math.round(input.valueAsNumber * 100) : 0;
+}
+
+function updateQuote() {
+  const basicPrice = field('sound-price');
+  const quotedTotal = field('som-cotado');
+  const fullMode = field('sound-full').value;
+  basicPrice.disabled = field('sound-reduced').value !== 'basic' && fullMode !== 'basic';
+  basicPrice.required = !basicPrice.disabled;
+  quotedTotal.disabled = fullMode !== 'quoted';
+  quotedTotal.required = !quotedTotal.disabled;
+
+  for (const format of formats) {
+    const offer = field('offer-' + format.id);
+    const discount = readCents(field('discount-' + format.id));
+    const price = format.price - discount;
+    const originalPrice = offer.querySelector('.original-price');
+    originalPrice.hidden = discount === 0;
+    originalPrice.textContent = 'De ' + money(format.price);
+    offer.querySelector('.special-label').hidden = discount === 0;
+    offer.querySelector('.offer-price').textContent = money(price);
+
+    const soundNote = offer.querySelector('.sound-note');
+    const total = offer.querySelector('.sound-total');
+    const basic = format.id !== 'acoustic' && field('sound-' + format.id).value === 'basic';
+    const soundPrice = basic ? readCents(basicPrice) : 0;
+    soundNote.textContent = format.id === 'acoustic'
+      ? 'Sonorização inclusa para até 80 pessoas'
+      : soundPrice > 0 ? 'Sonorização básica · ' + money(soundPrice) : 'Sonorização à parte';
+    total.hidden = soundPrice === 0;
+    total.querySelector('b').textContent = soundPrice > 0 ? money(price + soundPrice) : '';
+  }
+
+  const soundQuote = field('sound-quote');
+  const total = fullMode === 'quoted' ? readCents(quotedTotal) : 0;
+  soundQuote.hidden = fullMode === 'basic' && readCents(basicPrice) > 0;
+  soundQuote.textContent = total > 0
+    ? 'Banda completa + sonorização: ' + money(total) + ' (total cotado para este evento).'
+    : 'Banda completa + sonorização: R$ 6.500 a R$ 8.000 (estimativa conforme local e estrutura).';
+}
+
+['cliente', 'noivo', 'local', 'data'].forEach(id => field(id).addEventListener('input', updateName));
+field('quote-fields').addEventListener('input', updateQuote);
+field('print-proposal').addEventListener('click', () => {
+  const invalid = field('quote-fields').querySelector('input:invalid');
+  if (invalid) {
+    invalid.closest('details').open = true;
+    invalid.reportValidity();
+    return;
+  }
+  window.print();
+});
+render();
+updateQuote();
 </script></body></html>
